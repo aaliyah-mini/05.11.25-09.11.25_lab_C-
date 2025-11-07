@@ -1,0 +1,30 @@
+// Условие задачи
+//Задание: 1.
+//Написать функцию, которая принимает два числа и возвращает их среднее арифметическое. Вывести результат на экран.
+
+
+using System;
+
+
+class Program
+{
+    static double Average_2_numbers(double a, double b)
+    {
+        return (a + b)/2;
+    }
+
+    static void Main()
+    {
+        double a, b, average;
+
+        Console.WriteLine("Введите 1-ое число:");
+        a = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("Введите 2-ое число:");
+        b = Convert.ToDouble(Console.ReadLine());
+
+        average = Average_2_numbers(a, b);
+
+        Console.WriteLine($"Среднее арифметическое двух введенных чисел = {average}");
+    }
+}

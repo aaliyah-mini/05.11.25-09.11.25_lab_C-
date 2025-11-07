@@ -1,0 +1,82 @@
+// Условие задачи
+//Задание:5.
+//Создать структуру Book, содержащую поля: Title, Author, Year.
+//Создать массив из трёх книг и вывести их данные на экран в виде таблицы.
+
+
+using System;
+
+struct Book
+{
+    public string Title, Author;
+    public int Year;
+
+    public Book(string title, string author, int year)
+    {
+        Title = title;
+        Author = author;
+        Year = year;
+    }
+}
+
+class Program
+{
+
+    static Book[] Create_BookArray(int size)
+    {
+        Book[] books = new Book[size];
+
+        Console.WriteLine($"---------------------------------");
+        Console.WriteLine($"Введите {size} элементов массива Book:");
+        Console.WriteLine($"---------------------------------\n");
+
+        for (int i = 0; i < size; i++)
+        {
+            Console.WriteLine($"Введите название книги для {i + 1} элемента:");
+            string title = Console.ReadLine();
+            Console.WriteLine($"Введите имя автора книги для {i + 1} элемента:");
+            string author = Console.ReadLine();
+            Console.WriteLine($"Введите год выпуска книги для {i + 1} элемента:");
+            int year = Convert.ToInt16(Console.ReadLine());
+
+            books[i] = new Book(title, author, year);
+        }
+
+        return books;
+    }
+
+    
+
+    static void Output_Books(Book[] books)
+    {
+        // выравнила title, author и year через спецификаторы формата {-32}, {-26} и {-13} 
+
+        Console.WriteLine("\n================================================================================");
+        Console.WriteLine("Перечень всех книг:");
+        Console.WriteLine("================================================================================\n\n");
+        Console.WriteLine($"{"Название книги",-32} {"Автор книги",-26} {"Год выпуска",-13}");
+        Console.WriteLine("--------------------------------------------------------------------------------");
+
+        foreach (Book b in books)
+        {
+            Console.WriteLine($"{b.Title,-32} {b.Author,-26} {b.Year,-13}");
+        }
+
+        Console.WriteLine("\n================================================================================");
+    }
+
+
+
+
+    static void Main()
+    {
+        int size;
+
+        Console.WriteLine("Введите размер (size) массива Book:");
+        size = Convert.ToInt16(Console.ReadLine());
+
+        Book[] books = Create_BookArray(size);
+        Output_Books(books);
+
+    }
+}

@@ -1,0 +1,102 @@
+// Условие задачи
+//Задание:4.
+//Создать список строк (List<string>). Пользователь вводит слова с клавиатуры, пока не введёт слово stop. После этого вывести все введённые слова на экран.
+
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+class Program
+{
+    static List<string> Create_ListWords()
+    {
+        List<string> spisok = new List<string>();
+
+        Console.WriteLine($"---------------------------------------------------------------");
+        Console.WriteLine("Вводите слова в список List<string>.\nЧтобы остановить ввод слов и вывести весь список введите 'stop'.");
+        Console.WriteLine($"---------------------------------------------------------------");
+
+        bool work = true;
+
+        while (work == true)
+        {
+            Console.WriteLine("Введите слово:");
+            string input = Console.ReadLine();
+
+            if (input == "stop")
+            {
+                work = false;
+                break;
+            }
+
+            spisok.Add(input);
+        }
+
+        return spisok;
+    }
+
+
+    static void Output_List(List<string> spisok)
+    {
+        Console.WriteLine("--------------------------------------");
+        Console.WriteLine("Перечень всех введенных слов в списке:");
+        Console.WriteLine("--------------------------------------");
+
+        foreach (string input in spisok)
+        {
+            Console.WriteLine(input);
+        }
+
+        Console.WriteLine($"Количество слов в списке = {spisok.Count}");
+    }
+
+
+    static void Main()
+    {
+
+        List<string> spisok = new List<string>();
+
+        Console.WriteLine($"---------------------------------------------------------------");
+        Console.WriteLine("Вводите слова в список List<string>.\nЧтобы остановить ввод слов и вывести весь список введите 'stop'.");
+        Console.WriteLine($"---------------------------------------------------------------");
+
+
+        bool work = true;
+
+        while (work == true)
+        {
+            Console.WriteLine("Введите слово:");
+            string input = Console.ReadLine();
+
+            if (input == "stop")
+            {
+                work = false;
+                break;
+            }
+
+            spisok.Add(input);
+        }
+
+        Console.WriteLine("--------------------------------------");
+        Console.WriteLine("Перечень всех введенных слов в списке:");
+        Console.WriteLine("--------------------------------------");
+
+        foreach (string input in spisok)
+        {
+            Console.WriteLine(input);
+        }
+
+        Console.WriteLine($"Количество слов в списке = {spisok.Count}");
+
+
+
+        Console.WriteLine($"\n\n\n===============================================================");
+        Console.WriteLine($"ЧЕРЕЗ ОТЕДЛЬНЫЕ ФУНКЦИИ");
+        Console.WriteLine($"===============================================================\n");
+
+        List<string> spisok2 = Create_ListWords();
+        Output_List(spisok2);
+
+    }
+}

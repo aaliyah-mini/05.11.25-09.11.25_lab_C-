@@ -1,0 +1,41 @@
+// Условие задачи
+//Задание:2.
+//Создать массив из 10 целых чисел. Написать функцию, которая находит сумму всех элементов массива. Результат вывести на экран.
+
+
+using System;
+
+class Program
+{
+    static int Sum_allArray(int[] array)
+    {
+        int sum = 0;
+        foreach (int a in array)
+        {
+            sum += a;
+        }
+        return sum;
+    }
+
+
+    static void Main()
+    {
+        int size;
+        int sumArray;
+
+        Console.WriteLine("Введите размер (size) массива:");
+        size = Convert.ToInt16(Console.ReadLine());
+
+        int[] array = new int[size];
+
+        for (int i = 0; i < size; i++)
+        {
+            Console.WriteLine($"Введите {i + 1} элемент массива:");
+            array[i] = Convert.ToInt16(Console.ReadLine());
+        }
+
+        sumArray = Sum_allArray(array);
+
+        Console.WriteLine($"Сумма всех элементов массива = {sumArray} ");
+    }
+}

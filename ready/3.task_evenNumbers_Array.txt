@@ -1,0 +1,59 @@
+// Условие задачи
+//Задание:3.
+//Создать массив из 8 случайных чисел. Вывести все чётные элементы массива и посчитать их количество.
+
+
+using System;
+
+class Program
+{
+    static int[] Array_generator(int size)
+    {
+        int[] array = new int[size];
+
+        Console.WriteLine($"---------------------------------");
+        Console.WriteLine($"Введите {size} элементов массива:");
+        Console.WriteLine($"---------------------------------\n");
+
+        for (int i = 0; i < size; i++)
+        {
+            Console.WriteLine($"Введите {i + 1} элемент массива:");
+            array[i] = Convert.ToInt16(Console.ReadLine());
+        }
+        return array;
+    }
+
+
+    static void EvenNumbers_Array(int[] array)
+    {
+        int counterEven = 0;
+
+        Console.WriteLine("\nПеречень всех четных элементов массива:");
+
+        foreach (var a in array)
+        {
+            if (a % 2 == 0)
+            {
+                Console.WriteLine($"{a} ");
+                counterEven++;
+            }
+        }
+
+        Console.WriteLine($"\nКоличество четных элементов в массиве = {counterEven}");
+    }
+
+
+
+    static void Main()
+    {
+        int size;
+
+        Console.WriteLine("Введите размер (size) массива:");
+        size = Convert.ToInt16(Console.ReadLine());
+
+        int[] array = Array_generator(size);
+
+        EvenNumbers_Array(array);
+
+    }
+}
